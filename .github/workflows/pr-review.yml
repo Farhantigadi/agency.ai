@@ -1,0 +1,36 @@
+name: PR Genius Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      
+      - name: Install dependencies
+        run: |
+          cd .github/actions/pr-genius
+          npm install
+      
+      - name: Run PR Genius
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CODERABBIT_API_KEY: ${{ secrets.CODERABBIT_API_KEY }}
+          VERCEL_KV_URL: ${{ secrets.VERCEL_KV_URL }}
+          VERCEL_KV_TOKEN: ${{ secrets.VERCEL_KV_TOKEN }}
+        run: |
+          cd .github/actions/pr-genius
+          node index.js

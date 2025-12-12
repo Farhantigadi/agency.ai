@@ -1,0 +1,15 @@
+{
+  "name": "pr-genius-action",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AI-powered PR review automation",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

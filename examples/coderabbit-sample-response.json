@@ -1,0 +1,32 @@
+{
+  "summary": "This PR introduces a new user authentication system with JWT tokens. The implementation looks solid overall, but there are a few security considerations and code quality improvements that should be addressed.",
+  "score": 7.85,
+  "comments": [
+    {
+      "file": "src/auth.js",
+      "line": 23,
+      "message": "Consider using a more secure method for storing JWT secrets. Environment variables should be validated at startup."
+    },
+    {
+      "file": "src/middleware.js",
+      "line": 15,
+      "message": "Add input validation for the token parameter to prevent potential security vulnerabilities."
+    },
+    {
+      "file": "tests/auth.test.js",
+      "line": 45,
+      "message": "Great test coverage! Consider adding edge cases for expired tokens."
+    }
+  ],
+  "patches": [
+    {
+      "file": "src/auth.js",
+      "line": 23,
+      "original": "const secret = process.env.JWT_SECRET;",
+      "suggested": "const secret = process.env.JWT_SECRET;\nif (!secret) throw new Error('JWT_SECRET is required');"
+    }
+  ],
+  "docs": {
+    "changelog": "## Authentication System\n\n### Added\n- JWT-based authentication system\n- User login and registration endpoints\n- Token validation middleware\n- Comprehensive test suite\n\n### Security Notes\n- Tokens expire after 24 hours\n- Passwords are hashed using bcrypt\n- Rate limiting applied to auth endpoints"
+  }
+}
